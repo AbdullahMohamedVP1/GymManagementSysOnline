@@ -50,7 +50,7 @@ namespace GymManagementSystemOnline.ViewModels.MemberViewModels
 
         [Required(ErrorMessage = "Street is Required")]
         [StringLength(200, MinimumLength = 2, ErrorMessage = "Street must be between 2 and 200")]
-        [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Streets must be letters or spaces only")]
+        [RegularExpression(@"^[a-zA-Z0-9\s]+$", ErrorMessage = "Street can only contain letters, numbers, and spaces")]
         public string Street { get; set; } = default!;
     }
 }

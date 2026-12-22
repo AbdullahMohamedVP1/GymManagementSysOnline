@@ -28,6 +28,7 @@ namespace GymManagementSystemOnline.Controllers
 
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
 
 
         //  6

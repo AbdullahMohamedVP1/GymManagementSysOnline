@@ -29,6 +29,7 @@ namespace GymManagementSystemOnline.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateSessionViewModel model, CancellationToken ct)
         {
             if (ModelState.IsValid)
@@ -76,6 +77,7 @@ namespace GymManagementSystemOnline.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, UpdateSessionViewModel model, CancellationToken ct)
         {
             if (ModelState.IsValid)
@@ -110,6 +112,7 @@ namespace GymManagementSystemOnline.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct)
         {
             var result = await _sessionService.RemoveSessionAsync(id, ct);

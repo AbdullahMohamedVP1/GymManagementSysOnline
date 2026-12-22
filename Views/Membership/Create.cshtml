@@ -40,7 +40,7 @@
 
     <div class="form-section">
         <h2 class="form-section-title">Membership details</h2>
-        <p class="form-section-hint">Only members without a current membership, and only active plans, are listed.</p>
+        <p class="form-section-hint">Only active plans are listed. A new membership starts after the member's current one ends.</p>
         <div class="form-grid">
             <div class="field">
                 <label asp-for="MemberId"></label>
@@ -64,7 +64,7 @@
             </div>
             <div class="field">
                 <label asp-for="StartDate"></label>
-                <input asp-for="StartDate" type="date" class="input-r" min="@DateTime.Today.ToString(" yyyy-MM-dd")" />
+                <input asp-for="StartDate" type="date" class="input-r" min="@DateTime.Today.ToString("yyyy-MM-dd")" />
                 <div class="field-hint">Today or later. A future date makes it "Upcoming".</div>
                 <span asp-validation-for="StartDate" class="field-error"></span>
             </div>

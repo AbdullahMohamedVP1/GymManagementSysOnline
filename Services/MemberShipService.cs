@@ -90,21 +90,21 @@ namespace GymManagementSystemOnline.Services
         public async Task<bool> CancelMembersShipAsync(int id, CancellationToken ct = default)
         {
             //Get Membership By Id
-            var membership = await _membershipRepository.FirstOrDefaultAsync(ms => ms.Id == id && ms.EndDate > DateTime.UtcNow,true,ct);
+            var membership = await _membershipRepository.FirstOrDefaultAsync(ms => ms.Id == id && ms.EndDate > DateTime.Now,true,ct);
 
             if (membership is null)
                 return false;
 
 
             //Upcoming   => Delete(membership) 
-            if (membership.StartDate > DateTime.UtcNow)
+            if (membership.StartDate > DateTime.Now)
                return await _membershipRepository.DeleteAsync(membership, ct)>0;
 
             else
             {
                 //Active => Update EndDate =DateTime.UTcNow , updatedAt , Update Method => Savchanges
-                membership.EndDate = DateTime.UtcNow;
-                membership.UpdatedAt = DateTime.UtcNow;
+                membership.EndDate = DateTime.Now;
+                membership.UpdatedAt = DateTime.Now;
 
                return await _membershipRepository.UpdateAsync(ct)>0;
 

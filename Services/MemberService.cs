@@ -32,7 +32,7 @@ namespace GymManagementSystemOnline.Services
 
         public async Task<MemberDetailsViewModel?> GetMemberDetailsAsync(int id, CancellationToken ct = default)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
             var member = await _memberRepository.GetMemberWithUpcomingOrCurrentMembershipByIdAsync(id,now, ct);
 
             if (member is null)

@@ -24,6 +24,7 @@ namespace GymManagementSystemOnline.Controllers
         public IActionResult Create() => View();
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateTrainerViewModel model, CancellationToken ct)
         {
             if (!ModelState.IsValid) return View(model);
@@ -68,6 +69,7 @@ namespace GymManagementSystemOnline.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, TrainerToUpdateViewModel model, CancellationToken ct)
         {
             if (!ModelState.IsValid) return View(model);
@@ -100,6 +102,7 @@ namespace GymManagementSystemOnline.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         [ActionName("Delete")]
         public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct)
         {

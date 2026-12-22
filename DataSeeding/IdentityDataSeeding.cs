@@ -57,7 +57,7 @@ namespace GymManagementSystemOnline.DataSeeding
 
                 var result02 = await userManager.CreateAsync(Admin02, "P@ssw0rd");
 
-                if (result.Succeeded)
+                if (result02.Succeeded)
                     await userManager.AddToRoleAsync(Admin02, "Admin");
 
                 logger.LogInformation($"Users and Roles Success to Seeded");

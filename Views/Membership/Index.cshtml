@@ -3,23 +3,10 @@
     ViewData["Title"] = "Memberships Page";
 }
 
-@if (TempData["SuccessMessage"] is not null || TempData["ErrorMessage"] is not null)
-{
-    <div class="toasts" role="status" aria-live="polite">
-        @if (TempData["SuccessMessage"] is not null)
-        {
-            <div class="toast-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["SuccessMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
-        }
-        @if (TempData["ErrorMessage"] is not null)
-        {
-            <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["ErrorMessage"]</span><button type="button" aria-label="Close">&times;</button></div>
-        }
-    </div>
-}
 <div class="page-head">
     <div>
         <h1 class="page-title">Memberships</h1>
-        <p class="page-sub">Current memberships: active now, or starting soon. Expired ones stay in each member's history.</p>
+        <p class="page-sub">All memberships: active, upcoming and expired.</p>
     </div>
     <div class="page-actions">
         <a class="btn-r btn-primary-r" asp-action="Create"><i class="bi bi-plus-lg"></i> New membership</a>
@@ -74,7 +61,7 @@
                             <td class="fw-800" style="color:var(--route-navy)">@item.PlanName</td>
                             <td class="muted">@item.StartDate.ToString("d MMM yyyy") → @item.EndDate.ToString("d MMM yyyy")</td>
                             <td>
-                                <div style="font-weight:700;color:var(--ink);<fon></fon>t-size:13.5px;margin-bottom:6px">@item.RemainingDays days</div>
+                                <div style="font-weight:700;color:var(--ink);font-size:13.5px;margin-bottom:6px">@item.RemainingDays days</div>
                                 <!-- BACKEND: Replace With Number Of Used Days width:20% -->
 
                                 <div class="progress-r"><span style="width:@((int)used)%"></span></div>
@@ -99,6 +86,10 @@
                                         <button type="submit" class="btn-r btn-soft-danger btn-sm-r"><i class="bi bi-x-circle"></i> Cancel</button>
                                     </form>
                                 </td>
+                            }
+                            else
+                            {
+                                <td></td>
                             }
                         </tr>
                     }
