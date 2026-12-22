@@ -12,9 +12,8 @@ namespace GymManagementSystemOnline.Contexts
     public class GymDbContext:IdentityDbContext<ApplicationUser>
     {
 
-        public GymDbContext(DbContextOptions options):base(options)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            
         }
 
 
@@ -26,7 +25,9 @@ namespace GymManagementSystemOnline.Contexts
             base.OnModelCreating(modelBuilder); //take configurations of Parent Context
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
-          
+            modelBuilder.Entity<Plan>()
+            .Property(p => p.Price)
+            .HasPrecision(10, 2);
 
 
         }
