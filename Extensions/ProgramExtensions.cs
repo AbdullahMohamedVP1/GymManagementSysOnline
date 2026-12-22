@@ -37,7 +37,13 @@ namespace GymManagementSystemOnline.Extensions
             }
 
             //C:\Users\Khale\Documents\Desktop\Route Work\Current Cycle\07-ASP.NET MVC\Online\GymManagementSystemSolution\GymManagementSystemOnline
-            var folderSeedPath = Path.Combine(app.Environment.ContentRootPath, "wwwroot", "files");
+            var folderSeedPath = Path.Combine(
+                Directory.GetCurrentDirectory(),
+                "wwwroot",
+                "files"
+            );
+
+            await GymDataSeeding.SeedAsync(dbContext, folderSeedPath, logger);
 
             //var folderSeedPath=Path.Combine(Directory.GetCurrentDirectory(),"wwwroot","files")
             await GymDataSeeding.SeedAsync(dbContext, folderSeedPath, logger);

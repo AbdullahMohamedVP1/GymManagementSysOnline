@@ -60,7 +60,7 @@ namespace GymManagementSystemOnline.DataSeeding
 
 
             if (!File.Exists(filePath))
-                throw new FileNotFoundException("Seeded File Not Found");
+                throw new FileNotFoundException($"Seeded File Not Found: {filePath}");
 
             var data = File.ReadAllText(filePath);
 
