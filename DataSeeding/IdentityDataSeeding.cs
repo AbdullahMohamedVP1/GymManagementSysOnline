@@ -29,9 +29,9 @@ namespace GymManagementSystemOnline.DataSeeding
                 };
                 var Admin01 = new ApplicationUser()
                 {
-                    FirstName = "Zyad",
-                    LastName = "Ahmed",
-                    Email = "Ziad12@gmail.com",
+                    FirstName = "Abdo",
+                    LastName = "Mohamed",
+                    Email = "Abdo12834@gmail.com",
                     UserName = "Ziad_Ahmed",
                     PhoneNumber = "010708155871",
 
